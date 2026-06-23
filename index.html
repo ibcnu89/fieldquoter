@@ -451,11 +451,11 @@
 <section class="waitlist" id="waitlist">
   <h2>Be first when we launch.</h2>
   <p>Join the waitlist and get free beta access — no credit card, no commitment.</p>
-  <div class="form-row">
+  <div class="form-row" id="form-row">
     <input type="email" id="email-input" placeholder="your@email.com">
     <button onclick="handleSubmit()">Join waitlist</button>
   </div>
-  <p class="form-note">No spam. Unsubscribe anytime.</p>
+  <p class="form-note" id="form-note">No spam. Unsubscribe anytime.</p>
   <p class="success-msg" id="success">✓ You're on the list. We'll be in touch.</p>
 </section>
 
@@ -496,14 +496,19 @@
   observer.observe(document.querySelector('.ticker-wrap'));
 
   // Waitlist form
-  function handleSubmit() {
+  async function handleSubmit() {
     const email = document.getElementById('email-input').value.trim();
     if (!email || !email.includes('@')) {
       document.getElementById('email-input').style.borderLeft = '2px solid #ef4444';
       return;
     }
-    document.querySelector('.form-row').style.display = 'none';
-    document.querySelector('.form-note').style.display = 'none';
+    await fetch('https://formspree.io/f/xnjkqerl', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    document.getElementById('form-row').style.display = 'none';
+    document.getElementById('form-note').style.display = 'none';
     document.getElementById('success').style.display = 'block';
   }
 </script>
